@@ -1,0 +1,8 @@
+:root { --font-body: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; }
+html, body { min-height: 100%; }
+* { box-sizing: border-box; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #3984D6; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.9s linear infinite; }
