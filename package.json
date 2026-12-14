@@ -28,7 +28,7 @@
     "react-hook-form": "7.53.0",
     "react-redux": "9.1.2",
     "recharts": "2.12.7",
-    "zod": "3.23.8"
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/node": "20.16.5",
