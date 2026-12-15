@@ -13,6 +13,7 @@ import { inr } from "@/utils/format";
 
 export default function MyPayslipsPage() {
   const company = useAppSelector((s) => s.tenant.orgs.find((o) => o.id === s.tenant.currentOrgId)?.name ?? "Company");
+  const orgId = useAppSelector((s) => s.tenant.currentOrgId) ?? "";
   const { data, loading } = useMe(async (o, code) => (await api.payroll.list(o)).filter((r) => r.status === "Approved" || r.status === "Locked").sort((a, b) => b.month.localeCompare(a.month)).map((r) => ({ run: r, slip: r.payslips.find((p) => p.employeeCode === code) })).filter((x) => x.slip));
   if (loading && !data) return <LoadingState rows={6} />;
   const rows = data?.extra ?? [];
@@ -26,7 +27,7 @@ export default function MyPayslipsPage() {
             <Table size="small"><TableHead><TableRow><TableCell>Month</TableCell><TableCell align="right">Paid days</TableCell><TableCell align="right">Gross</TableCell><TableCell align="right">Deductions</TableCell><TableCell align="right">Net pay</TableCell><TableCell>Payroll</TableCell><TableCell align="right" /></TableRow></TableHead>
               <TableBody>{rows.map(({ run, slip }) => slip && (
                 <TableRow key={run.id} hover><TableCell><Typography fontWeight={700} fontSize={14}>{run.period}</Typography></TableCell><TableCell align="right">{slip.paidDays}/{slip.workingDays}</TableCell><TableCell align="right">{inr(slip.gross)}</TableCell><TableCell align="right">{inr(slip.totalDeductions)}</TableCell><TableCell align="right"><b>{inr(slip.netPay)}</b></TableCell><TableCell><StatusChip value={run.status} /></TableCell>
-                  <TableCell align="right"><Button size="small" startIcon={<FileDown size={16} />} onClick={() => downloadPayslipPdf(company, run.period, slip)}>PDF</Button></TableCell></TableRow>
+                  <TableCell align="right"><Button size="small" startIcon={<FileDown size={16} />} onClick={() => void downloadPayslipPdf(company, run.period, slip, { orgId, month: run.month, status: run.status })}>PDF</Button></TableCell></TableRow>
               ))}</TableBody>
             </Table>
           )}

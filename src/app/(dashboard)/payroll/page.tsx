@@ -43,7 +43,7 @@ function PayslipsDialog({ run, company, onClose }: { run: PayrollRun | null; com
                   <TableCell align="right">{inr(p.gross)}</TableCell>
                   <TableCell align="right">{inr(p.totalDeductions)}</TableCell>
                   <TableCell align="right"><b>{inr(p.netPay)}</b></TableCell>
-                  <TableCell align="right"><Tooltip title="Download PDF"><IconButton size="small" aria-label={`Download payslip for ${p.employeeName}`} onClick={() => downloadPayslipPdf(company, run.period, p)}><FileDown size={17} /></IconButton></Tooltip></TableCell>
+                  <TableCell align="right"><Tooltip title="Download PDF"><IconButton size="small" aria-label={`Download payslip for ${p.employeeName}`} onClick={() => void downloadPayslipPdf(company, run.period, p, { orgId: run.orgId, month: run.month, status: run.status })}><FileDown size={17} /></IconButton></Tooltip></TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -24,7 +24,7 @@ export function PortalHero({ name, subtitle, profilePct, search, actions }: { na
   const greet = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
   return (
     <Box sx={{
-      position: "relative", overflow: "hidden", borderRadius: 4, color: "#fff", px: { xs: 2.5, md: 4 }, pt: { xs: 3, md: 3.5 }, pb: { xs: 3, md: 3.5 }, mb: 3,
+      position: "relative", overflow: "hidden", borderRadius: 3, color: "#fff", px: { xs: 2.5, md: 4 }, pt: { xs: 3, md: 3.5 }, pb: { xs: 3, md: 3.5 }, mb: 3,
       background: "linear-gradient(120deg,#063B3A 0%,#0B4F5C 35%,#0B2A5B 100%)",
       boxShadow: "0 20px 40px -20px rgba(6,59,58,.6)",
     }}>
@@ -49,7 +49,7 @@ export function PortalHero({ name, subtitle, profilePct, search, actions }: { na
           <Tooltip title="My profile"><IconButton component={Link} href="/my-profile" aria-label="My profile settings" sx={{ bgcolor: "#F97362", color: "#fff", borderRadius: 2, width: 44, height: 44, "&:hover": { bgcolor: "#EA5A48" } }}><Settings size={20} /></IconButton></Tooltip>
         </Stack>
       </Stack>
-      <Box sx={{ position: "relative", mt: 2.5, maxWidth: 760 }}>{search}</Box>
+      {/* <Box sx={{ position: "relative", mt: 2.5, maxWidth: 760 }}>{search}</Box> */}
     </Box>
   );
 }
